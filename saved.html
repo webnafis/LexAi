@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexAI — Saved Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="saved.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <div class="saved-container">
+    <header class="saved-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-icon">✦</span>
+          <div>
+            <h1 class="brand-name">Library</h1>
+            <p class="brand-tagline">Your saved words & translations</p>
+          </div>
+        </div>
+        <nav class="header-nav">
+          <a href="options.html" class="nav-link">⚙ Settings</a>
+        </nav>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-val" id="total-count">0</span>
+          <span class="stat-lbl">Total</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-val" id="no-expiry-count">0</span>
+          <span class="stat-lbl">Forever</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item expiring">
+          <span class="stat-val" id="expiring-count">0</span>
+          <span class="stat-lbl">Expiring Soon</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-bar">
+        <div class="search-wrapper">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="search-input" class="search-input" placeholder="Search words, meanings...">
+        </div>
+        <div class="filter-group">
+          <select id="type-filter" class="filter-select">
+            <option value="">All Types</option>
+            <option value="word">Word / Phrase</option>
+            <option value="contextual">Contextual</option>
+            <option value="sentence">Sentence</option>
+          </select>
+          <select id="sort-select" class="filter-select">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="expiry">By Expiry</option>
+            <option value="alpha">A–Z</option>
+          </select>
+        </div>
+        <button class="clear-expired-btn" id="clear-expired-btn">Clear Expired</button>
+      </div>
+    </header>
+
+    <main class="saved-main">
+      <div id="loading-state" class="empty-state">
+        <div class="empty-icon">⏳</div>
+        <div class="empty-title">Loading library...</div>
+      </div>
+
+      <div id="empty-state" class="empty-state" style="display:none;">
+        <div class="empty-icon">⬡</div>
+        <div class="empty-title">No saved words yet</div>
+        <div class="empty-desc">Select text on any webpage, analyze with LexAI, then click Save to add words to your library</div>
+      </div>
+
+      <div id="no-results-state" class="empty-state" style="display:none;">
+        <div class="empty-icon">⌕</div>
+        <div class="empty-title">No results found</div>
+        <div class="empty-desc">Try adjusting your search or filters</div>
+      </div>
+
+      <div id="words-grid" class="words-grid"></div>
+    </main>
+  </div>
+
+  <!-- Delete confirm modal -->
+  <div class="modal-overlay" id="delete-modal" style="display:none;">
+    <div class="modal">
+      <div class="modal-icon">⚠</div>
+      <div class="modal-title">Delete this word?</div>
+      <div class="modal-desc">This cannot be undone.</div>
+      <div class="modal-actions">
+        <button class="modal-cancel" id="modal-cancel">Cancel</button>
+        <button class="modal-confirm" id="modal-confirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="saved.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexAI Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <div class="options-container">
+    <header class="options-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-icon">✦</span>
+          <div>
+            <h1 class="brand-name">LexAI</h1>
+            <p class="brand-tagline">Smart Word Meaning — Settings</p>
+          </div>
+        </div>
+        <nav class="header-nav">
+          <a href="saved.html" class="nav-link">⬡ Saved Library</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="options-main">
+      <!-- API Configuration -->
+      <section class="settings-section">
+        <div class="section-header">
+          <div class="section-icon">🔑</div>
+          <div>
+            <h2 class="section-title">Gemini API Key</h2>
+            <p class="section-desc">Required to use AI-powered translations</p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">API Key</label>
+          <div class="field-input-wrapper">
+            <input
+              type="password"
+              id="api-key-input"
+              class="field-input"
+              placeholder="AIza... (Gemini API Key)"
+              autocomplete="off"
+            />
+            <button class="field-toggle-btn" id="toggle-key-visibility">👁</button>
+          </div>
+          <p class="field-hint">
+            Get your free key at
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" class="field-link">
+              Google AI Studio ↗
+            </a>
+            · Uses Gemini 2.5 Flash (free tier)
+          </p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Model</label>
+          <select id="model-select" class="field-select">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+            <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash Lite</option>
+          </select>
+        </div>
+
+        <div id="api-test-section">
+          <button class="test-btn" id="test-api-btn">
+            <span class="test-btn-icon">⚡</span> Test Connection
+          </button>
+          <div class="test-result" id="test-result" style="display:none;"></div>
+        </div>
+      </section>
+
+      <!-- Language -->
+      <section class="settings-section">
+        <div class="section-header">
+          <div class="section-icon">🌐</div>
+          <div>
+            <h2 class="section-title">Target Language</h2>
+            <p class="section-desc">Your preferred language for meanings and translations</p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Language</label>
+          <select id="language-select" class="field-select">
+            <optgroup label="South Asia">
+              <option value="Bengali">Bengali (বাংলা)</option>
+              <option value="Hindi">Hindi (हिन्दी)</option>
+              <option value="Urdu">Urdu (اردو)</option>
+              <option value="Tamil">Tamil (தமிழ்)</option>
+              <option value="Telugu">Telugu (తెలుగు)</option>
+              <option value="Marathi">Marathi (मराठी)</option>
+              <option value="Gujarati">Gujarati (ગુજરાતી)</option>
+              <option value="Punjabi">Punjabi (ਪੰਜਾਬੀ)</option>
+              <option value="Kannada">Kannada (ಕನ್ನಡ)</option>
+              <option value="Malayalam">Malayalam (മലയാളം)</option>
+              <option value="Sinhala">Sinhala (සිංහල)</option>
+              <option value="Nepali">Nepali (नेपाली)</option>
+            </optgroup>
+            <optgroup label="East Asia">
+              <option value="Chinese (Simplified)">Chinese Simplified (简体中文)</option>
+              <option value="Chinese (Traditional)">Chinese Traditional (繁體中文)</option>
+              <option value="Japanese">Japanese (日本語)</option>
+              <option value="Korean">Korean (한국어)</option>
+            </optgroup>
+            <optgroup label="Europe">
+              <option value="French">French (Français)</option>
+              <option value="German">German (Deutsch)</option>
+              <option value="Spanish">Spanish (Español)</option>
+              <option value="Italian">Italian (Italiano)</option>
+              <option value="Portuguese">Portuguese (Português)</option>
+              <option value="Russian">Russian (Русский)</option>
+              <option value="Dutch">Dutch (Nederlands)</option>
+              <option value="Polish">Polish (Polski)</option>
+              <option value="Turkish">Turkish (Türkçe)</option>
+            </optgroup>
+            <optgroup label="Middle East & Africa">
+              <option value="Arabic">Arabic (العربية)</option>
+              <option value="Persian">Persian (فارسی)</option>
+              <option value="Hebrew">Hebrew (עברית)</option>
+              <option value="Swahili">Swahili (Kiswahili)</option>
+            </optgroup>
+            <optgroup label="Southeast Asia">
+              <option value="Indonesian">Indonesian (Bahasa Indonesia)</option>
+              <option value="Malay">Malay (Bahasa Melayu)</option>
+              <option value="Thai">Thai (ภาษาไทย)</option>
+              <option value="Vietnamese">Vietnamese (Tiếng Việt)</option>
+              <option value="Filipino">Filipino (Filipino)</option>
+            </optgroup>
+          </select>
+          <p class="field-hint">LexAI will provide all meanings and translations in this language</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Also show English</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="show-english-toggle">
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+            <span class="toggle-label">Include English alongside target language</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Behavior -->
+      <section class="settings-section">
+        <div class="section-header">
+          <div class="section-icon">⚙</div>
+          <div>
+            <h2 class="section-title">Behavior</h2>
+            <p class="section-desc">How LexAI responds to your text selections</p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Auto-analyze on open</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="auto-analyze-toggle">
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+            <span class="toggle-label">Automatically start analysis when panel opens</span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Default tab</label>
+          <select id="default-tab-select" class="field-select">
+            <option value="word">Word / Phrase</option>
+            <option value="contextual">In Context</option>
+            <option value="sentence">Full Sentence</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Default save duration</label>
+          <select id="default-expiry-select" class="field-select">
+            <option value="0">Forever</option>
+            <option value="7">1 Week</option>
+            <option value="14">2 Weeks</option>
+            <option value="30">1 Month</option>
+            <option value="90">3 Months</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Danger Zone -->
+      <section class="settings-section danger-section">
+        <div class="section-header">
+          <div class="section-icon">⚠</div>
+          <div>
+            <h2 class="section-title">Data Management</h2>
+            <p class="section-desc">Manage your saved words and extension data</p>
+          </div>
+        </div>
+        <div class="danger-actions">
+          <button class="danger-btn" id="clear-expired-btn">Clear Expired Words</button>
+          <button class="danger-btn danger-btn-red" id="clear-all-btn">Clear All Saved Words</button>
+        </div>
+        <div class="data-stats" id="data-stats">Loading...</div>
+      </section>
+    </main>
+
+    <footer class="options-footer">
+      <button class="save-btn" id="save-settings-btn">
+        <span>✦</span> Save Settings
+      </button>
+      <div class="save-status" id="save-status" style="display:none;"></div>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

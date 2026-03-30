@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexAI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="popup-logo">
+        <span class="popup-logo-icon">✦</span>
+        <div class="popup-logo-text">
+          <span class="popup-title">LexAI</span>
+          <span class="popup-subtitle">Smart Word Meaning</span>
+        </div>
+      </div>
+      <div class="popup-status" id="status-indicator">
+        <span class="status-dot" id="status-dot"></span>
+        <span class="status-text" id="status-text">Checking...</span>
+      </div>
+    </header>
+
+    <div class="popup-body">
+      <!-- Quick Info -->
+      <div class="info-card" id="config-card" style="display:none;">
+        <div class="info-card-icon">⚠</div>
+        <div class="info-card-content">
+          <div class="info-card-title">Setup Required</div>
+          <div class="info-card-desc">Add your Gemini API key to start using LexAI</div>
+        </div>
+      </div>
+
+      <div class="lang-display" id="lang-display">
+        <div class="lang-display-label">TRANSLATING TO</div>
+        <div class="lang-display-value" id="current-lang">—</div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-saved">0</div>
+          <div class="stat-label">Saved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-expiring">0</div>
+          <div class="stat-label">Expiring</div>
+        </div>
+      </div>
+
+      <!-- How to use -->
+      <div class="howto-section">
+        <div class="howto-title">HOW TO USE</div>
+        <div class="howto-steps">
+          <div class="howto-step">
+            <span class="howto-num">1</span>
+            <span>Select any text on any webpage</span>
+          </div>
+          <div class="howto-step">
+            <span class="howto-num">2</span>
+            <span>Click the <strong>LexAI ✦</strong> bubble</span>
+          </div>
+          <div class="howto-step">
+            <span class="howto-num">3</span>
+            <span>Choose Word, Context, or Sentence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="popup-footer">
+      <button class="footer-btn" id="btn-settings">
+        <span>⚙</span> Settings
+      </button>
+      <button class="footer-btn footer-btn-primary" id="btn-saved">
+        <span>⬡</span> Saved Words
+      </button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
